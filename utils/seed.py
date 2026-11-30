@@ -27,3 +27,5 @@ def set_seed(seed=42):
     tf.config.experimental.enable_op_determinism()
 
     print(f"All seeds fixed to {seed}")
+
+    
