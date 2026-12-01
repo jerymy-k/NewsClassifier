@@ -1,5 +1,17 @@
 import unittest
 
+import sys
+from pathlib import Path
+
+project_root = next(
+    (path for path in (Path.cwd(), *Path.cwd().parents)
+     if (path / "src" / "text_cleaning.py").is_file()),
+    None,
+)
+if project_root is None:
+    raise FileNotFoundError("Could not find src/text_cleaning.py from the notebook directory.")
+
+sys.path.insert(0, str(project_root))
 from src.text_cleaning import clean_text
 
 
