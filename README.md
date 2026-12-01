@@ -2,7 +2,7 @@
 
 Automatic classification of news articles into **4 categories** — **World, Sports, Business, Sci/Tech** — with an NLP pipeline that compares **two word-embedding techniques** (Keras Embedding vs Word2Vec) and **two recurrent architectures** (SimpleRNN vs LSTM), deployed as a **Streamlit** web app.
 
-> School project – YouCode / UM6P, Dev-AI track · Team: **Mohamed Elkerymy** & **Abdrzak Rufawi**
+> School project – YouCode / UM6P, Dev-AI track · Team: **Mohamed Elkerymy** & **Abderrazak Errifaou**
 
 ---
 
