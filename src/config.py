@@ -1,9 +1,21 @@
 import json
 from pathlib import Path
 
-ROOT_DIR   = Path(__file__).resolve().parent.parent
-MODELS_DIR = ROOT_DIR / "models"
-DATA_DIR   = ROOT_DIR / "data" / "processed"
+def get_path(folder_name: str, create: bool = True) -> Path:
+
+    """Return the absolute path of a project folder, e.g. 'models' or 'data/processed'.
+
+    Works from anywhere (notebooks/, app/, project root).
+    If create=True, the folder is created when it doesn't exist yet.
+    """
+    ROOT_DIR   = Path(__file__).resolve().parent.parent
+    path = ROOT_DIR / folder_name
+    if create:
+        path.mkdir(parents=True, exist_ok=True)
+    return path
+
+MODELS_DIR = get_path("models")
+DATA_DIR   = get_path("data/processed")
 
 with open(MODELS_DIR / "config.json", encoding="utf-8") as f:
     _config = json.load(f)

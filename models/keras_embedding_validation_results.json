@@ -1,0 +1,20 @@
+[
+  {
+    "Model":"LSTM",
+    "Best epoch":2,
+    "Train loss":0.2602945864,
+    "Validation loss":0.2571436167,
+    "Train accuracy":0.9203796387,
+    "Validation accuracy":0.9205833077,
+    "Accuracy gap":-0.0002036691
+  },
+  {
+    "Model":"SimpleRNN",
+    "Best epoch":6,
+    "Train loss":0.3773346841,
+    "Validation loss":0.4107471406,
+    "Train accuracy":0.8791388869,
+    "Validation accuracy":0.8683333397,
+    "Accuracy gap":0.0108055472
+  }
+]
