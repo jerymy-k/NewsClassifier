@@ -171,6 +171,8 @@ The Embedding layer starts with **random weights** and learns word vectors **dur
 | E1-RNN | Keras, random init | SimpleRNN |
 | E1-LSTM | Keras, random init | LSTM |
 
+Both models use `EMBEDDING_DIM = 100`, 64 recurrent units, and the same train/validation data. Padding token `0` is masked, and early stopping selects the weights with the lowest validation loss. The official test set is reserved for the final evaluation.
+
 ### Experiment 2 – Word2Vec
 Word2Vec (Gensim) is trained **on the train texts only**, then its vectors initialize the Keras Embedding layer through an **embedding matrix**.
 
@@ -185,9 +187,9 @@ Word2Vec (Gensim) is trained **on the train texts only**, then its vectors initi
 
 | Parameter | Value | Justification |
 |---|---|---|
-| `MAX_LENGTH` | _TBD_ | 95th percentile of cleaned train lengths |
+| `MAX_LENGTH` | 53 | 95th percentile of cleaned train lengths |
 | `VOCAB_SIZE` | 20,000 | Covers almost all word occurrences; rare words → `[UNK]` |
-| `EMBEDDING_DIM` | _TBD_ | Same value for Keras Embedding and Word2Vec `vector_size` |
+| `EMBEDDING_DIM` | 100 | Same value for Keras Embedding and Word2Vec `vector_size` |
 | Word2Vec `window` | _TBD_ | |
 | Word2Vec `min_count` | _TBD_ | |
 | Word2Vec `epochs` | _TBD_ | |
