@@ -12,7 +12,7 @@ if project_root is None:
     raise FileNotFoundError("Could not find src/text_cleaning.py from the notebook directory.")
 
 sys.path.insert(0, str(project_root))
-from src.text_cleaning import clean_text
+from src.preprocessing import clean_text
 
 
 class CleanTextTests(unittest.TestCase):
