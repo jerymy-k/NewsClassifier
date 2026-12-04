@@ -190,9 +190,11 @@ Word2Vec (Gensim) is trained **on the train texts only**, then its vectors initi
 | `MAX_LENGTH` | 53 | 95th percentile of cleaned train lengths |
 | `VOCAB_SIZE` | 20,000 | Covers almost all word occurrences; rare words → `[UNK]` |
 | `EMBEDDING_DIM` | 100 | Same value for Keras Embedding and Word2Vec `vector_size` |
-| Word2Vec `window` | _TBD_ | |
-| Word2Vec `min_count` | _TBD_ | |
-| Word2Vec `epochs` | _TBD_ | |
+| Word2Vec `window` | 5 | Context size for predicting surrounding words |
+| Word2Vec `min_count` | 2 | Ignore single-occurrence words; missing vectors use a seeded random initialization |
+| Word2Vec `epochs` | 10 | Gensim passes over the training corpus |
+
+Both CBOW (`sg=0`) and Skip-Gram (`sg=1`) are trained on cleaned training texts only, with one worker for reproducibility. Each embedding matrix follows the saved vocabulary index order and initializes a SimpleRNN and LSTM with frozen (`trainable=False`) and fine-tuned (`trainable=True`) variants.
 
 ---
 
